@@ -20,8 +20,11 @@ import SwiftUI
         return "new Data"
     }
     
-    func downloadData2() {
-        return "New Data!!!"
+//    func downloadData2() {
+//        return "New Data!!!"
+//    }
+    func downloadData2() -> String {
+        return "new Data"
     }
     
 }
