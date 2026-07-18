@@ -12,22 +12,49 @@ import SwiftUI
     var text: String = "Hiii"
     
     func getData() {
-        let newData = downloadData()
-        text = newData
+//        downloadData3 { [weak self] (returnedData) in
+//            self?.text =  returnedData
+//        }
+        
+        downloadData5{ [weak self] (returnedResult) in
+            self?.text = returnedResult.data
+        }
     }
     
     func downloadData() -> String {
         return "new Data"
     }
     
-//    func downloadData2() {
-//        return "New Data!!!"
-//    }
-    func downloadData2() -> String {
-        return "new Data"
+    func downloadData2(completionHandler: (_ data: String) -> ()) {
+        completionHandler("New Data!!!")
     }
     
+    func downloadData3(completionHandler: @escaping (_ data: String) -> ()) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            completionHandler("New Data!!!")
+        }
+    }
+    
+    func downloadData4(completionHandler: @escaping (downloadResult) -> ()) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            let result = downloadResult(data: "New Data")
+            completionHandler(result)
+        }
+    }
+    
+    func downloadData5(completionHandler: @escaping DownloadCompletion) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            let result = downloadResult(data: "New Data5")
+            completionHandler(result)
+        }
+    }
 }
+
+struct downloadResult {
+    let data: String
+}
+
+typealias DownloadCompletion = (downloadResult) -> ()
 
 struct EscapingBootcamp: View {
     @State private var vm = EscapingViewModel()

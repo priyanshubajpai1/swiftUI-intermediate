@@ -11,7 +11,7 @@ import SwiftUI
 struct swiftUI_intermediateApp: App {
     var body: some Scene {
         WindowGroup {
-            WeakSelfBootcamp()
+            AccessibilityTextBootcamp()
         }
     }
 }
